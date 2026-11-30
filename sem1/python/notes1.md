@@ -1,31 +1,52 @@
-# Python Programming – Viva Notes
+# Python Programming  Notes
 **FYMCA Semester 1 | Academic Year 2026–27**
 
-# Topic 2.2 – Setter and Getter Methods
-
-## 11. What is the purpose of a getter method?
+# Topic 2.1 – Class, Object, Method Call and Accessing Class Members
+## A 
+## 1. What is a class in Python?
 
 **Formal Answer:**
 
-A getter method is a method used to retrieve or read the value of an object's data member. It provides controlled access to the private or protected attributes of a class without directly accessing them.
+A class is a user-defined data type or blueprint used to create objects. It defines the attributes (data members) and methods (member functions) that its objects can have. A class is defined using the `class` keyword in Python.
 
 **In Simple Words:**
 
-A getter method is used to get or read the value of a variable inside a class. Instead of accessing the variable directly, we call a method to retrieve its value.
+A class is like a blueprint or design. It describes what an object will contain and what it can do. For example, a Student class can contain student details such as name, roll number and marks, along with methods to display those details.
 
 **Example:**
 
 ```python
 class Student:
-    def __init__(self):
-        self.__name = "Riya"
+    name = "Riya"
+    roll_no = 101
 
-    def get_name(self):
-        return self.__name
+    def display(self):
+        print(self.name, self.roll_no)
+```
+
+**Output:** No output is displayed because we have only defined the class. We have not created an object or called the method.
+
+---
+
+## 2. What is an object?
+
+**Formal Answer:**
+
+An object is an instance of a class. It represents a specific entity and contains data and behaviour defined by its class. Objects are created by calling the class name.
+
+**In Simple Words:**
+
+An object is an actual instance created using a class. If Student is a class, then individual students such as Riya and Priya can be represented as separate objects.
+
+**Example:**
+
+```python
+class Student:
+    name = "Riya"
 
 s1 = Student()
 
-print(s1.get_name())
+print(s1.name)
 ```
 
 **Output:**
@@ -34,500 +55,326 @@ print(s1.get_name())
 Riya
 ```
 
-Here:
-- `__name` is a private attribute.
-- `get_name()` is the getter method.
-- `return` sends the value back to the calling statement.
+Here, `s1` is an object of the Student class.
 
 ---
 
-## 12. What is the purpose of a setter method?
+## 3. How is a class different from an object?
 
 **Formal Answer:**
 
-A setter method is a method used to modify or update the value of an object's data member. It provides controlled access to the attributes of a class and can include validation conditions before changing the value.
+A class is a blueprint that defines the structure and behaviour of objects, whereas an object is an instance of that class. A class defines the attributes and methods, while objects use them.
 
 **In Simple Words:**
 
-A setter method is used to set or change the value of a variable inside a class. It allows us to update the data through a method instead of changing it directly.
+A class is the design, and an object is the actual thing created using that design.
 
 **Example:**
 
 ```python
 class Student:
-    def __init__(self):
-        self.__name = "Riya"
-
-    def set_name(self, name):
-        self.__name = name
-
-    def get_name(self):
-        return self.__name
+    name = "Riya"
 
 s1 = Student()
+s2 = Student()
+```
 
-s1.set_name("Priya")
-print(s1.get_name())
+Here:
+- `Student` is the class.
+- `s1` and `s2` are objects of the Student class.
+
+---
+
+## 4. Why do we create objects from a class?
+
+**Formal Answer:**
+
+Objects are created to access the attributes and methods defined in a class. They allow us to represent multiple independent entities using a common structure and reuse the code defined in the class.
+
+**In Simple Words:**
+
+We create objects so that we can actually use the class. We can create multiple students using one Student class, and each object can store different student information.
+
+**Example:**
+
+```python
+class Student:
+    def __init__(self, name):
+        self.name = name
+
+s1 = Student("Riya")
+s2 = Student("Priya")
+
+print(s1.name)
+print(s2.name)
 ```
 
 **Output:**
 
 ```text
+Riya
 Priya
 ```
 
-Here:
-- `set_name()` is the setter method.
-- It updates the value of `__name`.
-- `get_name()` retrieves the updated value.
-
 ---
 
-## 13. Why should data members not always be accessed directly?
+## 5. How do you create an object in Python?
 
 **Formal Answer:**
 
-Direct access to data members may allow unwanted or invalid modifications. Using getter and setter methods provides controlled access, supports data validation, maintains data integrity and helps implement encapsulation.
+An object is created by calling the class name followed by parentheses. This process is also known as object instantiation. If the class has a constructor that accepts parameters, the required arguments must be passed.
 
 **In Simple Words:**
 
-If we directly change a variable, we might accidentally enter an incorrect value. Getter and setter methods allow us to control how data is accessed and modified.
+To create an object, we write the class name followed by `()`, and store it in a variable.
+
+**Syntax:**
+
+```python
+object_name = ClassName()
+```
+
+**Example:**
+
+```python
+class Student:
+    pass
+
+s1 = Student()
+```
+
+Here, `s1` is an object of the Student class.
+
+---
+
+## 6. What is a method?
+
+**Formal Answer:**
+
+A method is a function defined inside a class. It represents the behaviour of an object and is used to perform specific operations on the object's data or other class-related information.
+
+**In Simple Words:**
+
+A method is simply a function written inside a class. It tells an object what action it can perform.
+
+**Example:**
+
+```python
+class Student:
+    def display(self):
+        print("Student Details")
+
+s1 = Student()
+s1.display()
+```
+
+**Output:**
+
+```text
+Student Details
+```
+
+Here, `display()` is a method of the Student class.
+
+---
+
+## 7. What is the purpose of the self parameter?
+
+**Formal Answer:**
+
+The `self` parameter is a reference to the current instance of a class. It is used to access instance variables and instance methods within the class. Python automatically passes the calling object as the first argument when an instance method is called through an object.
+
+**In Simple Words:**
+
+`self` refers to the object that is currently using the method. It helps Python identify which object's data should be accessed or modified.
+
+**Example:**
+
+```python
+class Student:
+    def display(self):
+        print("Hello Student")
+
+s1 = Student()
+s1.display()
+```
+
+**Output:**
+
+```text
+Hello Student
+```
+
+Here, when `s1.display()` is called, Python automatically passes `s1` as the value of `self`.
+
+**Important:** `self` is not a Python keyword. It is a naming convention, but it is the standard practice to use it.
+
+---
+
+## 8. How do you call a method using an object?
+
+**Formal Answer:**
+
+A method can be called using an object by using the dot (`.`) operator followed by the method name and parentheses. The object is automatically passed as the first argument to an instance method.
+
+**In Simple Words:**
+
+We use the object name, followed by a dot and the method name with parentheses, to execute a method.
+
+**Syntax:**
+
+```python
+object_name.method_name()
+```
+
+**Example:**
+
+```python
+class Student:
+    def display(self):
+        print("Welcome to Python")
+
+s1 = Student()
+s1.display()
+```
+
+**Output:**
+
+```text
+Welcome to Python
+```
+
+Here, `s1.display()` calls the display method using the object `s1`.
+
+---
+
+## 9. What are data members and member functions?
+
+**Formal Answer:**
+
+Data members are variables associated with a class or its objects that store information or represent their state. Member functions are functions defined inside a class that perform operations on the data members or implement the behaviour of the class.
+
+**In Simple Words:**
+
+- Data members store information.
+- Member functions perform actions.
+
+For example, in a Student class, name and roll number are data members, whereas display() is a member function.
 
 **Example:**
 
 ```python
 class Student:
     def __init__(self):
-        self.__marks = 80
+        self.name = "Riya"       # Data member
+        self.roll_no = 101       # Data member
 
-    def set_marks(self, marks):
-        if marks >= 0 and marks <= 100:
-            self.__marks = marks
-        else:
-            print("Invalid Marks")
-
-    def get_marks(self):
-        return self.__marks
+    def display(self):           # Member function
+        print(self.name)
+        print(self.roll_no)
 
 s1 = Student()
-
-s1.set_marks(95)
-print(s1.get_marks())
-```
-
-**Output:**
-
-```text
-95
-```
-
-Here, the setter ensures that marks remain within the valid range of 0 to 100.
-
----
-
-## 14. How does a setter method help in data validation?
-
-**Formal Answer:**
-
-A setter method helps in data validation by checking whether the new value satisfies predefined conditions before assigning it to an object's data member. If the value is invalid, the setter can reject it or display an appropriate error message.
-
-**In Simple Words:**
-
-A setter checks whether the entered value is correct before storing it. If the value is invalid, it does not allow the variable to be updated.
-
-**Example:**
-
-```python
-class Student:
-    def __init__(self):
-        self.__marks = 0
-
-    def set_marks(self, marks):
-        if marks >= 0 and marks <= 100:
-            self.__marks = marks
-            print("Marks Updated")
-        else:
-            print("Invalid Marks")
-
-    def get_marks(self):
-        return self.__marks
-
-s1 = Student()
-
-s1.set_marks(85)
-s1.set_marks(150)
-
-print(s1.get_marks())
-```
-
-**Output:**
-
-```text
-Marks Updated
-Invalid Marks
-85
-```
-
-Here, 150 is rejected because marks cannot be greater than 100. The previous valid value, 85, remains unchanged.
-
----
-
-## 15. What is encapsulation?
-
-**Formal Answer:**
-
-Encapsulation is one of the fundamental principles of Object-Oriented Programming (OOP). It refers to the process of combining data members and methods into a single unit called a class and controlling access to the data.
-
-**In Simple Words:**
-
-Encapsulation means keeping data and the methods that work on that data together inside a class. It also helps control how the data can be accessed or modified.
-
-**Example:**
-
-```python
-class BankAccount:
-    def __init__(self):
-        self.__balance = 5000
-
-    def get_balance(self):
-        return self.__balance
-
-    def deposit(self, amount):
-        if amount > 0:
-            self.__balance = self.__balance + amount
-
-b1 = BankAccount()
-
-b1.deposit(1000)
-print(b1.get_balance())
-```
-
-**Output:**
-
-```text
-6000
-```
-
-Here:
-- `__balance` stores the account balance.
-- `deposit()` modifies the balance.
-- `get_balance()` retrieves the balance.
-
-The data and methods are combined inside the BankAccount class.
-
----
-
-## 16. How are getter and setter methods related to encapsulation?
-
-**Formal Answer:**
-
-Getter and setter methods support encapsulation by providing controlled access to the data members of a class. Getters allow data to be retrieved, while setters allow data to be modified with appropriate validation conditions. This prevents uncontrolled access to the object's internal data.
-
-**In Simple Words:**
-
-Encapsulation protects and controls the data inside a class. Getters help us read the data, and setters help us change the data safely.
-
-**Example:**
-
-```python
-class Student:
-    def __init__(self):
-        self.__age = 20
-
-    def get_age(self):
-        return self.__age
-
-    def set_age(self, age):
-        if age > 0:
-            self.__age = age
-        else:
-            print("Invalid Age")
-
-s1 = Student()
-
-s1.set_age(22)
-print(s1.get_age())
-```
-
-**Output:**
-
-```text
-22
-```
-
-Here, getter and setter methods provide controlled access to the private attribute `__age`.
-
----
-
-## 17. Can a getter method modify an object's data? Explain.
-
-**Formal Answer:**
-
-Normally, a getter method is designed only to retrieve and return the value of an object's data member without modifying it. However, Python does not technically prevent a getter method from modifying data. It is a programming convention that getters should be used for reading values.
-
-**In Simple Words:**
-
-A getter is normally used only to read data, not change it. Although Python allows us to write a getter that changes data, it is not considered good programming practice.
-
-**Example:**
-
-```python
-class Student:
-    def __init__(self):
-        self.__name = "Riya"
-
-    def get_name(self):
-        return self.__name
-
-s1 = Student()
-
-print(s1.get_name())
+s1.display()
 ```
 
 **Output:**
 
 ```text
 Riya
+101
 ```
-
-Here, the getter only returns the name. It does not modify the original value.
 
 ---
 
-## 18. Give a real-life example where setters are useful.
+## 10. How can class members be accessed outside the class?
 
 **Formal Answer:**
 
-Setters are useful in applications where data must be validated before it is updated. For example, in a banking application, a setter can validate an account balance or transaction amount before allowing changes to the account information.
+Class members can be accessed outside the class using an object and the dot (`.`) operator. Public attributes and methods can be accessed directly through the object.
 
 **In Simple Words:**
 
-Consider a bank account. A person should not be allowed to deposit a negative amount. A setter can check whether the entered amount is valid before updating the account balance.
-
-**Example:**
-
-```python
-class BankAccount:
-    def __init__(self):
-        self.__balance = 5000
-
-    def set_balance(self, amount):
-        if amount >= 0:
-            self.__balance = amount
-        else:
-            print("Invalid Balance")
-
-    def get_balance(self):
-        return self.__balance
-
-b1 = BankAccount()
-
-b1.set_balance(8000)
-print(b1.get_balance())
-
-b1.set_balance(-500)
-print(b1.get_balance())
-```
-
-**Output:**
-
-```text
-8000
-Invalid Balance
-8000
-```
-
-Here, the setter rejects a negative balance and preserves the previous valid balance.
-
----
-
-## 19. What happens if invalid data is passed to a setter?
-
-**Formal Answer:**
-
-When invalid data is passed to a setter, the validation conditions defined inside the method are checked. If the value does not satisfy the conditions, the setter can reject the value, display an error message or raise an exception. The original value remains unchanged if the setter does not assign the invalid value.
-
-**In Simple Words:**
-
-If we enter an incorrect value, the setter checks it and rejects it instead of storing it. The old value remains unchanged if the setter is written to handle invalid data this way.
+We can access variables and methods outside a class by creating an object and using the dot operator.
 
 **Example:**
 
 ```python
 class Student:
     def __init__(self):
-        self.__marks = 80
+        self.name = "Riya"
 
-    def set_marks(self, marks):
-        if marks >= 0 and marks <= 100:
-            self.__marks = marks
-        else:
-            print("Invalid Marks")
-
-    def get_marks(self):
-        return self.__marks
+    def display(self):
+        print("Student Name:", self.name)
 
 s1 = Student()
 
-s1.set_marks(120)
-print(s1.get_marks())
+# Accessing data member
+print(s1.name)
+
+# Calling member function
+s1.display()
 ```
 
 **Output:**
 
 ```text
-Invalid Marks
-80
+Riya
+Student Name: Riya
 ```
 
-Here, 120 is rejected because the valid marks range is 0 to 100. The original marks remain 80.
+Here:
+- `s1.name` accesses the data member.
+- `s1.display()` calls the member function.
 
 ---
 
-## 20. What is the difference between direct access and using getters/setters?
-
-**Formal Answer:**
-
-Direct access means reading or modifying an object's data members directly using the object and dot operator. Getter and setter access means using methods to retrieve or modify data. Getters and setters provide better control, validation and support for encapsulation.
-
-**In Simple Words:**
-
-In direct access, we change or read the variable ourselves. Using getters and setters, we access or modify the variable through methods, which gives us more control over the data.
-
-**Example – Direct Access:**
-
-```python
-class Student:
-    def __init__(self):
-        self.marks = 80
-
-s1 = Student()
-
-s1.marks = 95
-print(s1.marks)
-```
-
-**Output:**
-
-```text
-95
-```
-
-Here, the marks are accessed and modified directly using the dot operator.
-
-**Example – Using Getter and Setter:**
-
-```python
-class Student:
-    def __init__(self):
-        self.__marks = 80
-
-    def set_marks(self, marks):
-        if marks >= 0 and marks <= 100:
-            self.__marks = marks
-        else:
-            print("Invalid Marks")
-
-    def get_marks(self):
-        return self.__marks
-
-s1 = Student()
-
-s1.set_marks(95)
-print(s1.get_marks())
-```
-
-**Output:**
-
-```text
-95
-```
-
-Here, the marks are modified using a setter and retrieved using a getter.
-
-### Difference Table
-
-| Direct Access | Getter and Setter |
-|---|---|
-| Data is accessed directly using the dot operator. | Data is accessed through methods. |
-| Provides less control over modifications. | Provides controlled access to data. |
-| Validation is not automatically performed. | Validation conditions can be added. |
-| Does not necessarily support encapsulation. | Supports encapsulation. |
-| Example: `s1.marks` | Example: `s1.get_marks()` |
-
----
-
-## Quick Revision – Topic 2.2
+## Quick Revision – Topic 2.1
 
 | Concept | Meaning |
 |---|---|
-| Getter | Retrieves or reads data |
-| Setter | Modifies or updates data |
-| Encapsulation | Combining data and methods into a class and controlling access |
-| Data validation | Checking whether data is valid before storing it |
-| Private attribute | An attribute prefixed with double underscores (`__`) |
-| `return` | Sends a value back to the calling statement |
-| `self` | Refers to the current object |
+| Class | Blueprint used to create objects |
+| Object | Instance of a class |
+| Method | Function defined inside a class |
+| self | Reference to the current object |
+| Data member | Variable associated with a class or object |
+| Member function | Function defined inside a class |
+| Object instantiation | Process of creating an object |
+| Dot operator (`.`) | Used to access members of an object |
+| `class` keyword | Used to define a class |
 
-## Combined Example – Getter, Setter and Encapsulation
+## Combined Example – Class and Object
 
 ```python
 class Student:
 
-    def __init__(self, name, marks):
-        self.__name = name
-        self.__marks = marks
+    def __init__(self, name, roll_no):
+        self.name = name
+        self.roll_no = roll_no
 
-    # Getter method
-    def get_name(self):
-        return self.__name
+    def display(self):
+        print("Student Name:", self.name)
+        print("Roll Number:", self.roll_no)
 
-    def get_marks(self):
-        return self.__marks
 
-    # Setter method
-    def set_marks(self, marks):
-        if marks >= 0 and marks <= 100:
-            self.__marks = marks
-            print("Marks Updated")
-        else:
-            print("Invalid Marks")
+# Creating an object
+s1 = Student("Riya", 101)
 
-# Creating object
-s1 = Student("Riya", 80)
-
-# Accessing values using getters
-print("Name:", s1.get_name())
-print("Marks:", s1.get_marks())
-
-# Updating marks using setter
-s1.set_marks(95)
-
-# Displaying updated marks
-print("Updated Marks:", s1.get_marks())
+# Calling the method
+s1.display()
 ```
 
 **Output:**
 
 ```text
-Name: Riya
-Marks: 80
-Marks Updated
-Updated Marks: 95
+Student Name: Riya
+Roll Number: 101
 ```
 
 **Concepts demonstrated:**
-
 1. `Student` – Class.
 2. `s1` – Object.
-3. `__name` and `__marks` – Private attributes.
-4. `get_name()` and `get_marks()` – Getter methods.
-5. `set_marks()` – Setter method.
-6. `if` condition – Data validation.
-7. Encapsulation – Data and methods combined inside a class.
-
-**Important Python Note:**
-
-- A double underscore prefix, such as `__marks`, triggers name mangling in Python. It does not provide absolute privacy.
-- Python also supports the `@property` decorator for implementing getter and setter behaviour using attribute-like syntax.
-- Getter and setter methods are useful when controlled access or validation is required; they are not compulsory for every class.
+3. `__init__()` – Constructor.
+4. `self.name` and `self.roll_no` – Instance variables.
+5. `display()` – Instance method.
+6. `s1.display()` – Method call.
+7. `.` – Dot operator used to access members.
